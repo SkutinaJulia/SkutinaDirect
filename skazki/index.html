@@ -140,6 +140,12 @@ h1, h2, h3 { letter-spacing: 0; }
 .s-foot { color: var(--c-ink-soft); }
 @media (max-width: 640px) { .s-foot { flex-direction: column; align-items: center; text-align: center; gap: 12px; } .s-foot span { display: block; } .s-foot .k-dot { display: none; } }
 .k-story p { max-width: 62ch; font-size: 1.08rem; line-height: 1.6; }
+.k-review { margin: 0; max-width: 62ch; background: var(--c-surface); border-radius: 18px; padding: 24px 26px; }
+.k-review__stars { margin: 0 0 10px; color: var(--c-accent); letter-spacing: .15em; font-size: 1.15rem; }
+.k-review blockquote { margin: 0; font-size: 1.08rem; line-height: 1.6; }
+.k-review blockquote p { margin: 0; }
+.k-review figcaption { margin-top: 14px; color: var(--c-ink-soft); font-size: .92rem; }
+.k-review figcaption a { color: var(--c-accent); }
 .k-story p + p { margin-top: 12px; color: var(--c-ink-soft); }
 /* каталог сказок – слайдер: на компьютере видно 4,5 карточки (пятая наполовину), на телефоне 1,6 */
 .k-slider { position: relative; }
@@ -434,7 +440,7 @@ document.addEventListener("click", async (e) => {
   <section class="s-photos s-reveal" aria-label="Фото"><figure><img class="" src="assets/razvorot.webp" alt="Разворот книжки: текст сказки и иллюстрация" loading="lazy" decoding="async"><figcaption>Разворот: текст и картинка</figcaption></figure><figure><img class="" src="assets/posvyashchenie.webp" alt="Страница с посвящением и портретом героини" loading="lazy" decoding="async"><figcaption>Посвящение от вас</figcaption></figure><figure><img class="" src="assets/raskraska.webp" alt="Страница-раскраска с героиней и собакой" loading="lazy" decoding="async"><figcaption>Раскраска на память</figcaption></figure></section>
 
   <section class="s-section s-reveal" id="examples">
-    <header class="s-section__head"><h2>Сказки, которые я уже написала</h2><p>Шесть историй – шесть разных детей, поводов и стилей картинок. Ваша будет только про вашего малыша.</p></header>
+    <header class="s-section__head"><h2>Сказки, которые я уже написала</h2><p>Восемь историй – разные дети, поводы и стили картинок. Ваша будет только про вашего малыша.</p></header>
     <div class="k-slider">
     <button class="k-arrow k-arrow--prev" type="button" data-k-slide="-1" aria-label="Предыдущие сказки"><b style="--i:0"></b><b style="--i:1"></b><b style="--i:2"></b><b style="--i:3"></b><b style="--i:4"></b><b style="--i:5"></b><b style="--i:6"></b></button>
     <button class="k-arrow k-arrow--next" type="button" data-k-slide="1" aria-label="Следующие сказки"><b style="--i:0"></b><b style="--i:1"></b><b style="--i:2"></b><b style="--i:3"></b><b style="--i:4"></b><b style="--i:5"></b><b style="--i:6"></b></button>
@@ -444,7 +450,9 @@ document.addEventListener("click", async (e) => {
       <li><button class="k-ex__open" type="button" data-k-open="ex-2" aria-label="Подробнее о сказке «Соня и звездочка Деда Мороза»"><img src="assets/ex-sonya.webp" alt="Обложка сказки «Соня и звездочка Деда Мороза»" loading="lazy" decoding="async"></button><h3>Соня и звездочка Деда Мороза</h3><p>Новогодняя · как в советских книжках</p><button class="k-more" type="button" data-k-open="ex-2">Подробнее</button></li>
       <li><button class="k-ex__open" type="button" data-k-open="ex-3" aria-label="Подробнее о сказке «Ева и северное сияние»"><img src="assets/ex-eva.webp" alt="Обложка сказки «Ева и северное сияние»" loading="lazy" decoding="async"></button><h3>Ева и северное сияние</h3><p>Подарок подружке · мультфильм 3D</p><button class="k-more" type="button" data-k-open="ex-3">Подробнее</button></li>
       <li><button class="k-ex__open" type="button" data-k-open="ex-4" aria-label="Подробнее о сказке «Кристина и пять звездочек»"><img src="assets/ex-kristina.webp" alt="Обложка сказки «Кристина и пять звездочек»" loading="lazy" decoding="async"></button><h3>Кристина и пять звездочек</h3><p>Про салон красоты · мягкое аниме</p><button class="k-more" type="button" data-k-open="ex-4">Подробнее</button></li>
-      <li><button class="k-ex__open" type="button" data-k-open="ex-5" aria-label="Подробнее о сказке «Лина и танцующая волна»"><img src="assets/ex-lina.webp" alt="Обложка сказки «Лина и танцующая волна»" loading="lazy" decoding="async"></button><h3>Лина и танцующая волна</h3><p>Тариф Мини · не бояться моря · акварель</p><button class="k-more" type="button" data-k-open="ex-5">Подробнее</button></li>
+      <li><button class="k-ex__open" type="button" data-k-open="ex-5" aria-label="Подробнее о сказке «Соня, Боня и снеговик»"><img src="assets/ex-kristina-les.webp" alt="Обложка сказки «Соня, Боня и снеговик»" loading="lazy" decoding="async"></button><h3>Соня, Боня и снеговик</h3><p>Семейный поход в лес · мягкое аниме</p><button class="k-more" type="button" data-k-open="ex-5">Подробнее</button></li>
+      <li><button class="k-ex__open" type="button" data-k-open="ex-6" aria-label="Подробнее о сказке «Новогодний пароль»"><img src="assets/ex-parol.webp" alt="Обложка сказки «Новогодний пароль»" loading="lazy" decoding="async"></button><h3>Новогодний пароль</h3><p>Для двух братьев · мультфильм 3D</p><button class="k-more" type="button" data-k-open="ex-6">Подробнее</button></li>
+      <li><button class="k-ex__open" type="button" data-k-open="ex-7" aria-label="Подробнее о сказке «Лина и танцующая волна»"><img src="assets/ex-lina.webp" alt="Обложка сказки «Лина и танцующая волна»" loading="lazy" decoding="async"></button><h3>Лина и танцующая волна</h3><p>Тариф Мини · не бояться моря · акварель</p><button class="k-more" type="button" data-k-open="ex-7">Подробнее</button></li>
     </ul>
     </div>
     <button class="k-ex-more" type="button" data-k-more aria-expanded="false"><span>Еще сказки</span><i aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></i></button>
@@ -520,7 +528,35 @@ document.addEventListener("click", async (e) => {
     <div class="k-dlg__gal"><img src="assets/d-kr-1.webp" alt="Страницы сказки «Кристина и пять звездочек»" loading="lazy" decoding="async"><img src="assets/d-kr-2.webp" alt="Страницы сказки «Кристина и пять звездочек»" loading="lazy" decoding="async"><img src="assets/d-kr-3.webp" alt="Страницы сказки «Кристина и пять звездочек»" loading="lazy" decoding="async"><img src="assets/d-kr-4.webp" alt="Страницы сказки «Кристина и пять звездочек»" loading="lazy" decoding="async"></div>
     <a class="s-btn k-dlg__cta" href="#widget" data-k-close>Хочу такую сказку</a>
   </dialog>
-  <dialog class="k-dlg" id="ex-5" aria-label="Сказка «Лина и танцующая волна»">
+  <dialog class="k-dlg" id="ex-5" aria-label="Сказка «Соня, Боня и снеговик»">
+    <button class="k-dlg__x" type="button" data-k-close aria-label="Закрыть">×</button>
+    <p class="k-dlg__kind">Настоящий подарок</p>
+    <h2>Соня, Боня и снеговик</h2>
+    <dl class="k-dlg__facts">
+      <div><dt>Для кого</dt><dd>Девочка 7 лет, зайка Соня и панда Боня</dd></div>
+      <div><dt>Повод</dt><dd>Дочка сама придумала сюжет и попросила сказку</dd></div>
+      <div><dt>Посвящение</dt><dd>«Кристиночке от мамы»</dd></div>
+      <div><dt>Картинки</dt><dd>Мягкое аниме</dd></div>
+    </dl>
+    <p class="k-dlg__about">Вся семья едет в лес: догонялки, бутерброды на поваленном дереве, чай из термоса. По дороге домой начинается первый снег, и во дворе все вместе лепят снеговика.</p>
+    <div class="k-dlg__gal"><img src="assets/d-krles-1.webp" alt="Страницы сказки «Соня, Боня и снеговик»" loading="lazy" decoding="async"><img src="assets/d-krles-2.webp" alt="Страницы сказки «Соня, Боня и снеговик»" loading="lazy" decoding="async"><img src="assets/d-krles-3.webp" alt="Страницы сказки «Соня, Боня и снеговик»" loading="lazy" decoding="async"><img src="assets/d-krles-4.webp" alt="Страницы сказки «Соня, Боня и снеговик»" loading="lazy" decoding="async"></div>
+    <a class="s-btn k-dlg__cta" href="#widget" data-k-close>Хочу такую сказку</a>
+  </dialog>
+  <dialog class="k-dlg" id="ex-6" aria-label="Сказка «Новогодний пароль»">
+    <button class="k-dlg__x" type="button" data-k-close aria-label="Закрыть">×</button>
+    <p class="k-dlg__kind">Настоящий подарок</p>
+    <h2>Новогодний пароль</h2>
+    <dl class="k-dlg__facts">
+      <div><dt>Для кого</dt><dd>Два брата, их пес и попугай</dd></div>
+      <div><dt>Повод</dt><dd>Новый год</dd></div>
+      <div><dt>Посвящение</dt><dd>«Нашим любимым сыновьям! Мама и папа»</dd></div>
+      <div><dt>Картинки</dt><dd>Мультфильм 3D</dd></div>
+    </dl>
+    <p class="k-dlg__about">Накануне Нового года домашний попугай вдруг требует пароль. Братья идут по подсказкам: мячик на елочном шаре, собачья лапа, золотой ключик и крошечный домик на ветке. Разгадать загадку получается только вдвоем.</p>
+    <div class="k-dlg__gal"><img src="assets/d-parol-1.webp" alt="Страницы сказки «Новогодний пароль»" loading="lazy" decoding="async"><img src="assets/d-parol-2.webp" alt="Страницы сказки «Новогодний пароль»" loading="lazy" decoding="async"><img src="assets/d-parol-3.webp" alt="Страницы сказки «Новогодний пароль»" loading="lazy" decoding="async"><img src="assets/d-parol-4.webp" alt="Страницы сказки «Новогодний пароль»" loading="lazy" decoding="async"></div>
+    <a class="s-btn k-dlg__cta" href="#widget" data-k-close>Хочу такую сказку</a>
+  </dialog>
+  <dialog class="k-dlg" id="ex-7" aria-label="Сказка «Лина и танцующая волна»">
     <button class="k-dlg__x" type="button" data-k-close aria-label="Закрыть">×</button>
     <p class="k-dlg__kind">Тариф Мини · 790 ₽</p>
     <h2>Лина и танцующая волна</h2>
@@ -534,6 +570,15 @@ document.addEventListener("click", async (e) => {
     <div class="k-dlg__gal"><img src="assets/d-lina-1.webp" alt="Страницы сказки «Лина и танцующая волна»" loading="lazy" decoding="async"><img src="assets/d-lina-2.webp" alt="Страницы сказки «Лина и танцующая волна»" loading="lazy" decoding="async"><img src="assets/d-lina-3.webp" alt="Страницы сказки «Лина и танцующая волна»" loading="lazy" decoding="async"><img src="assets/d-lina-4.webp" alt="Страницы сказки «Лина и танцующая волна»" loading="lazy" decoding="async"></div>
     <a class="s-btn k-dlg__cta" href="#widget" data-k-close>Хочу такую сказку</a>
   </dialog>
+
+  <section class="s-section s-reveal" id="review">
+    <header class="s-section__head"><h2>Отзыв мамы</h2></header>
+    <figure class="k-review">
+      <p class="k-review__stars" aria-label="Оценка 5 из 5">★★★★★</p>
+      <blockquote><p>Юлия, спасибо за добрую сказку про деток. Очень приятная девушка в общении. Все рассказала и подсказала как лучше сделать, а также проинформировала в каком формате и как можно распечатать сказку. Рекомендую 👍</p></blockquote>
+      <figcaption>Елена, сказка «Новогодний пароль» · <a href="https://www.avito.ru/brands/a72280df8127ef09ddb84deb098b6b42" target="_blank" rel="noopener">отзыв на Авито</a>, 4 декабря</figcaption>
+    </figure>
+  </section>
 
   <section class="s-section s-reveal">
     <header class="s-section__head"><h2>Что обещаю</h2></header>
@@ -549,7 +594,7 @@ document.addEventListener("click", async (e) => {
 
   <section class="s-section s-reveal">
     <header class="s-section__head"><h2>Частые вопросы</h2></header>
-    <div class="s-faq"><details open><summary>Как читать сказку, если это подарок?</summary><p>PDF открывается на телефоне и планшете. Еще пришлю файл, который легко распечатать книжечкой: 4 листа A4 с двух сторон, сложить пополам и скрепить. А можно отдать в типографию – пришлю файл и подскажу, что сказать.</p></details><details><summary>Обязательно присылать фото?</summary><p>Нет. Без фото нарисую героя по вашему описанию: волосы, глаза, любимая одежда. С фото он будет похож на ребенка.</p></details><details><summary>Сколько ждать?</summary><p>Образец – через сутки, в Премиуме – за 12 часов. Если очень нужно, сделаю за 3 часа.</p></details><details><summary>Можно добавить брата, подругу или питомца?</summary><p>Да. Расскажите про них, и они станут героями сказки. Если хотите сходства, пришлите и их фото.</p></details><details><summary>А если сказка не понравится?</summary><p>Поправлю. А если совсем не понравится – вы ничего не платите, предоплаты нет.</p></details><details><summary>Как оплатить?</summary><p>По QR-коду через СБП после того, как увидите образец. Я работаю официально и сразу присылаю чек.</p></details></div>
+    <div class="s-faq"><details open><summary>Как читать сказку, если это подарок?</summary><p>PDF открывается на телефоне и планшете. Еще пришлю файл, который легко распечатать книжечкой: на листах A4 с двух сторон, сложить пополам и скрепить. Для полной сказки это обычно 4 листа, для Мини – 3. А можно отдать в типографию – пришлю файл и подскажу, что сказать.</p></details><details><summary>Обязательно присылать фото?</summary><p>Нет. Без фото нарисую героя по вашему описанию: волосы, глаза, любимая одежда. С фото он будет похож на ребенка.</p></details><details><summary>Сколько ждать?</summary><p>Образец – через сутки, в Премиуме – за 12 часов. Если очень нужно, сделаю за 3 часа.</p></details><details><summary>Можно добавить брата, подругу или питомца?</summary><p>Да. Расскажите про них, и они станут героями сказки. Если хотите сходства, пришлите и их фото.</p></details><details><summary>А если сказка не понравится?</summary><p>Поправлю. А если совсем не понравится – вы ничего не платите, предоплаты нет.</p></details><details><summary>Как оплатить?</summary><p>По QR-коду через СБП после того, как увидите образец. Я работаю официально и сразу присылаю чек.</p></details></div>
   </section>
 
   <section class="s-section s-final s-reveal" id="contacts">
